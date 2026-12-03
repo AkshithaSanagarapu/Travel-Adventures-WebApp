@@ -1,27 +1,138 @@
-# PawPal Signup — MAD 4360 Activity 10
+# Travel Adventures
 
-## Track and tasks
+*Explore. Experience. Remember.*
 
-- Track: Graduate
-- Required feature: Task A — Local Signup Coach
-- Extension: Task C — Confirm & Celebrate
-- App concept: PawPal, a community for people interested in pet adoption
-- Student: Akshitha Sainath Sanagarapu
-- Panther ID: 003027780
-- Partner: [Add your partner's name, if this is a pair submission]
+**Student Name:** Akshitha Sainath Sanagarapu  
+**Student ID:** 003027780  
+**Course:** Web Programming — Final Project
 
-## App overview
+## About my project
 
-PawPal has a signup form with full name, email address, password, and confirm password fields. Each field has local validation. If all values are valid and the passwords match, the app opens a welcome page that uses the entered name. The app does not create or store an account.
+I built Travel Adventures to make the early stages of planning a vacation easier. Instead of starting with a destination that a traveler may already know, I wanted the application to help them discover places that suit their budget, interests, preferred climate and travel style. Once they choose a destination, they can create a personalized itinerary, adjust the activities and save the trip for later.
 
-The signup tip feature uses the fixed `password_help` category and preset text stored in the app. It shows a brief loading state, displays a tip as plain text, and handles a missing or empty tip list with an error and Retry button. The tip button cycles through the available local tips. It does not read any form values and makes no network requests. The interface labels the text as a preset local sample, not live AI output.
+I started with my earlier Travel Adventures website and gradually turned it into a full-stack application with authentication, database storage and an interactive planning workspace. My focus was on making the experience practical without overwhelming the traveler with too many decisions at once.
 
-## Run the app
+## What the application does
 
-1. Start an Android emulator or connect an Android device.
-2. From this project folder, run:
+- Register, sign in and log out using session-based authentication.
+- Discover 15 international destinations using a weighted preference-matching system, with scores and explanations.
+- Explore destination guides and save favorite destinations.
+- Generate a daily itinerary for 1–30 days, including activities, meals and breaks.
+- Customize traveler counts, child ages, accommodation, transport, dining, dates and daily pace.
+- Edit activities, durations and start times; reorder activities and lock selected times.
+- View embedded maps and estimated spending for accommodation, food, transport and activities, with an optional reserve.
+- Use a travel preparation checklist and print or export the saved itinerary through the browser.
+- Create, view, update and delete personal trips stored in MySQL.
 
-   ```bash
-   flutter pub get
-   flutter devices
-   flutter run
+The recommendations and costs are illustrative, not live booking quotes. Flight costs are excluded, and the application does not make hotel or transport reservations.
+
+## Technology stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | EJS, HTML, CSS, vanilla JavaScript |
+| Backend | Node.js, Express |
+| Database | MySQL, mysql2 |
+| Authentication | express-session, bcryptjs |
+| Configuration | dotenv |
+| Testing | Node.js built-in test runner, GitHub Actions |
+
+## How it works
+
+```mermaid
+flowchart TD
+    A[Browser / EJS views] --> B[Express app.js]
+    B --> C[Session and form validation]
+    C --> D[Destination matching and itinerary planner]
+    C --> E[User-owned trip and favorite operations]
+    E --> F[(MySQL)]
+    D --> A
+    F --> A
+```
+
+The recommendation score combines budget fit (35%), interests (25%), climate (15%), season (15%) and travel style (10%). The itinerary planner uses curated destination activities and the traveler's settings to build daily schedules. The budget calculation adjusts estimates based on group size and preferences.
+
+I use password hashing, parameterized SQL queries, POST form tokens and session checks. Trip queries include the signed-in user's ID so one user cannot read or modify another user's trips through those routes. The default session store is intended for local coursework use, not production deployment.
+
+## Run locally
+
+Prerequisites: Node.js (22 recommended), npm and a running MySQL server.
+
+```bash
+git clone https://github.com/AkshithaSanagarapu/Travel-Adventures-WebApp.git
+cd Travel-Adventures-WebApp
+npm install
+mysql -u root -p < schema.sql
+cp .env.example .env
+```
+
+Update `.env` with your local MySQL credentials and a long random session secret. Keep this file private; it is excluded from Git.
+
+```bash
+npm start
+```
+
+Open http://localhost:3000, register an account and start exploring. Use `schema.sql` and `npm start` for this final version; `server.js` and `database.sql` are retained from earlier coursework and are not the final entry point or schema.
+
+## Project structure
+
+```text
+app.js                 Express routes, authentication and database operations
+destinations.js        Destination catalog and matching logic
+planner.js             Daily itinerary generation
+group.js               Traveler validation and budget estimates
+preferences.js         Travel setting validation and labels
+guide.js               Destination guides and checklist
+schema.sql             Final MySQL database schema
+views/                 EJS page templates
+public/                CSS, browser JavaScript and images
+docs/screenshots/      Application screenshots
+*.test.js              Automated tests
+.github/workflows/     Continuous integration
+```
+
+## Application screenshots
+
+### Daily itinerary and map
+![Daily itinerary](docs/screenshots/itinerary.jpg)
+
+### Budget breakdown
+![Budget breakdown](docs/screenshots/budget.jpg)
+
+### Travel checklist
+![Travel checklist](docs/screenshots/checklist.jpg)
+
+### Saved trips
+![Saved trips](docs/screenshots/saved-trips.jpg)
+
+## Final project requirements
+
+| Requirement | Implementation |
+| --- | --- |
+| Protected create, read and update pages (10) | Session middleware protects trip routes and redirects unauthenticated visitors to login. |
+| Create (20) | Generate and save a new trip. |
+| Read (20) | View saved trips and individual itinerary details. |
+| Update (20) | Edit and save an existing trip. |
+| Delete (20) | Remove a saved trip. |
+| CSS (5) | Shared styling across the application. |
+| Logout (5) | Logout control destroys the session. |
+
+## Testing
+
+Run the automated tests with:
+
+```bash
+npm test
+```
+
+All 15 automated tests passed, covering destination ranking, guide completeness, traveler validation, budget estimates, preference retention, itinerary generation, chronological scheduling, meal timing, browser line endings, activity duration changes, locked-time conflicts and schedule serialization. GitHub Actions runs the same test suite on pushes and pull requests.
+
+I also manually checked registration and login, protected routes, trip creation, viewing, editing, deletion and logout in my local application.
+
+## What I learned
+
+This project helped me understand how frontend interactions, backend validation and database persistence work together. One of the more interesting challenges was keeping the itinerary editable while still maintaining a valid daily schedule. I also learned why it is important to check ownership on the server rather than relying only on what the interface displays.
+
+If I continue developing this project, I would like to explore live travel data, more accurate cost estimates and production-ready session storage.
+
+Image attributions are available in [PHOTO-CREDITS.md](PHOTO-CREDITS.md).
