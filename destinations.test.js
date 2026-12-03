@@ -1,0 +1,3 @@
+const test=require('node:test'),assert=require('node:assert/strict'),{match,destinations}=require('./destinations');
+test('ranked bounded scores and complete results',()=>{const r=match({days:6,budget:1500,interests:['nature','food'],weather:'warm',season:'spring',style:'relaxed'});assert.equal(r.length,destinations.length);assert.equal(r[0].name,'Bali, Indonesia');assert.equal(r[0].score,100);assert.ok(r.every((d,i)=>d.score>=0&&d.score<=100&&(!i||r[i-1].score>=d.score)));});
+test('budget affects score',()=>{const p={days:5,interests:['nature'],weather:'warm',season:'spring',style:'relaxed'};const bali=b=>match({...p,budget:b}).find(d=>d.name.startsWith('Bali'));assert.equal(bali(1000).score-bali(10).score,35);});

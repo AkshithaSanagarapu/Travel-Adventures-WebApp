@@ -1,0 +1,4 @@
+const test=require('node:test'),assert=require('node:assert/strict');const {guides}=require('./guide'),{destinations}=require('./destinations'),{preferences}=require('./preferences'),{breakdown}=require('./group'),{timeline}=require('./planner');
+test('all destinations have guide data',()=>{for(const d of destinations){assert.ok(guides[d.name].airport);assert.equal(guides[d.name].areas.length,2)}});
+test('custom costs and reserve override estimates',()=>{const b=breakdown(destinations[0],6,{nightlyCost:100,rentalDaily:40,transport:'rental car',reserve:200});assert.equal(b.accommodation,500);assert.equal(b.transport,240);assert.equal(b.reserve,200)});
+test('hotel and checklist settings retained',()=>{const p=preferences({hotel:'My hotel',checklist:['0','3','bad']});assert.deepEqual(p.checklist,['0','3']);assert.ok(timeline(destinations[0],1,p)[0].includes('My hotel'))});
